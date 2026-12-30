@@ -68,6 +68,12 @@ padding:3px 10px;border-radius:999px;
 .game-manual,.game-ranking{color:#fff;border:1px solid #ffffff80;background:#ffffff12}
 .game-links a:focus-visible{outline:3px solid #ffdf79;outline-offset:3px}
 footer{padding:20px;font-size:13px;opacity:.6}
+.external-games{max-width:1000px;margin:0 auto 30px;padding:0 18px;text-align:left}
+.external-games>h2,.external-games>p{text-align:center}
+.external-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:22px}
+.external-grid .card{align-items:stretch}
+.external-grid .card p{line-height:1.8;min-height:0;opacity:1}
+.external-grid .age-note{padding:12px;border:1px solid #ffdf79;border-radius:12px;background:#ffdf7915}
 </style>
 </head>
 <body>
@@ -76,6 +82,7 @@ footer{padding:20px;font-size:13px;opacity:.6}
 <h1>🎮 とみよこゲームランド 🎮</h1>
 <div class="sub">ようちゃん・こうちゃん・としくんが作ったゲームであそぼう！</div>
 <a class="manual-link" href="ranking/index.html">👤 名前・記録の引継ぎ</a>
+<a class="manual-link" href="#external-games">🌏 ほかの人が作ったゲーム</a>
 </header>
 
 <p>追加が新しい順 → 古い順</p>
@@ -211,6 +218,25 @@ footer{padding:20px;font-size:13px;opacity:.6}
 </article>
 <!-- END GENERATED: cards -->
 </div>
+
+<section id="external-games" class="external-games" aria-labelledby="external-title">
+  <h2 id="external-title">🌏 ほかの人が作ったゲーム</h2>
+  <p>リンクを押すと、別のサイトが新しいタブで開くよ。</p>
+  <div class="external-grid">
+    <article class="card">
+      <h3>🔎 取調室の小宮</h3>
+      <p>堀井雄二さんがAIを使って作った推理ゲーム。話を聞いて、証拠と食い違うところを見つけよう。</p>
+      <p>事件の取り調べがテーマ。むずかしい言葉は、おうちの人と読んでね。</p>
+      <div class="game-links"><a class="badge" href="https://claude.ai/artifact/HgsUQQywVPG8X87dp1NWHu" target="_blank" rel="noopener noreferrer">あそぶ ↗（別サイト）</a></div>
+    </article>
+    <article class="card">
+      <h3>🌍 80億分の1</h3>
+      <p>世界のどこかに生まれ、学校・仕事・家族などを選びながら一生をたどるゲーム。日本語に切り替えられるよ。</p>
+      <p class="age-note">公式の対象年齢：15歳以上。死や暴力などの話題が出ます。おうちの人と内容を確認してから遊んでね。</p>
+      <div class="game-links"><a class="badge" href="https://1in8b.life/" target="_blank" rel="noopener noreferrer">あそぶ ↗（別サイト）</a></div>
+    </article>
+  </div>
+</section>
 
 <footer>つくった人：ようちゃんこうちゃんとしくん 🛠️</footer>
 
