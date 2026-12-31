@@ -11,7 +11,7 @@ const targets = process.env.BROWSER_GAME ? entries.filter(g => g.id === process.
 if (!targets.length) throw Error('Unknown BROWSER_GAME: ' + process.env.BROWSER_GAME);
 const results = path.join(root, 'test-results');
 fs.mkdirSync(results, { recursive: true });
-const types = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png' };
+const types = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.jpg': 'image/jpeg' };
 const server = http.createServer((req, res) => {
   const url = new URL(req.url, 'http://localhost');
   if (!url.pathname.startsWith('/kids-game/')) { res.writeHead(404).end(); return; }
@@ -701,7 +701,7 @@ async function mockRankings(context, store = new Map(), api = 'https://tomiyoko-
             assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
             await page.waitForFunction(() => document.querySelector('#popular-count').textContent.includes('まだ集計'));
             assert.equal(context.playEvents.size,0,'viewing the homepage is not a play');
-            await page.locator('#grid [href="games/tap-circle/index.html"]').click();
+            await page.locator('#grid .play-link[href="games/tap-circle/index.html"]').click();
             await page.waitForFunction(() => !!globalThis.GamePlays);
             assert.equal(context.playEvents.size,0,'opening a game alone is not a play');
             const sent = page.waitForResponse(r => r.url().endsWith('/plays/tap-circle') && r.request().method()==='POST');

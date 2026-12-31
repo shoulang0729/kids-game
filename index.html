@@ -7,85 +7,20 @@
 <link rel="icon" type="image/png" href="assets/icon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="stylesheet" href="shared/popular-games.css">
-<style>
-*{box-sizing:border-box}
-body{
-margin:0;min-height:100dvh;
-font-family:"Hiragino Maru Gothic Pro","Yu Gothic",sans-serif;
-color:#fff;text-align:center;
-background:linear-gradient(160deg,#1b1b3a,#3a1b5a 50%,#5a1b3a);
-overflow-x:hidden;
-}
-header{padding:40px 16px 10px}
-.logo{
-width:clamp(96px,20vw,168px);height:auto;display:block;margin:0 auto 6px;
-filter:drop-shadow(0 6px 16px rgba(0,0,0,.45));
-animation:bob 2.5s ease-in-out infinite;
-}
-h1{
-font-size:clamp(28px,6vw,52px);margin:0;
-text-shadow:0 0 18px #ff4cf0,3px 3px 0 #000;
-animation:bob 2.5s ease-in-out infinite;
-}
-@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
-.sub{font-size:clamp(14px,3vw,20px);opacity:.85;margin-top:10px}
-.manual-link{
-display:inline-block;margin-top:16px;
-background:rgba(255,255,255,.12);border:2px solid rgba(255,255,255,.4);
-color:#fff;text-decoration:none;font-weight:bold;
-padding:8px 20px;border-radius:999px;transition:.15s;
-}
-.manual-link:hover{background:#ff4cf0;color:#111;border-color:#ff4cf0}
-#grid{
-display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));
-gap:22px;max-width:1000px;margin:30px auto;padding:0 18px 60px;
-}
-.card{
-background:rgba(255,255,255,.07);
-border:3px solid rgba(255,255,255,.25);
-border-radius:22px;padding:22px;
-text-decoration:none;color:#fff;
-display:flex;flex-direction:column;align-items:center;gap:10px;
-transition:transform .15s,box-shadow .15s,border-color .15s;
-}
-.card:hover{
-transform:translateY(-6px) scale(1.03);
-border-color:#ff4cf0;
-box-shadow:0 0 28px rgba(255,76,240,.5);
-}
-.card .emoji{font-size:64px;line-height:1}
-.card h2{font-size:22px;margin:6px 0 0;overflow-wrap:anywhere}
-.card p{font-size:14px;opacity:.8;margin:0;min-height:40px;overflow-wrap:anywhere}
-.badge{
-font-size:12px;background:#ff4cf0;color:#111;font-weight:bold;
-padding:3px 10px;border-radius:999px;
-}
-.card.soon{opacity:.5;pointer-events:none;border-style:dashed}
-.card.portal{border-color:#8fe5d3;background:linear-gradient(145deg,#163e50,#342553)}
-.card.portal .badge{background:#a4eedb}
-.game-links{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;margin-top:auto}
-.game-links a{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:8px 12px;text-decoration:none;font-size:13px;border-radius:999px;font-weight:bold}
-.game-manual,.game-ranking{color:#fff;border:1px solid #ffffff80;background:#ffffff12}
-.game-links a:focus-visible{outline:3px solid #ffdf79;outline-offset:3px}
-footer{padding:20px;font-size:13px;opacity:.6}
-.external-games{max-width:1000px;margin:0 auto 30px;padding:0 18px;text-align:left}
-.external-games>h2,.external-games>p{text-align:center}
-.external-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:22px}
-.external-grid .card{align-items:stretch}
-.external-grid .card p{line-height:1.8;min-height:0;opacity:1}
-.external-grid .age-note{padding:12px;border:1px solid #ffdf79;border-radius:12px;background:#ffdf7915}
-</style>
+<link rel="stylesheet" href="shared/home.css">
 </head>
 <body>
-<header>
-<img class="logo" src="assets/icon.png" alt="ゲームパッドのイラスト" width="512" height="512">
-<h1>🎮 とみよこゲームランド 🎮</h1>
-<div class="sub">ようちゃん・こうちゃん・としくんが作ったゲームであそぼう！</div>
-<a class="manual-link" href="ranking/index.html">👤 名前・記録の引継ぎ</a>
-<a class="manual-link" href="#external-games">🌏 ほかの人が作ったゲーム</a>
+<div class="site-wrap">
+<header class="site-header">
+  <a class="brand" href="index.html"><img src="assets/icon.png" alt="" width="32" height="32">とみよこゲームランド</a>
+  <nav aria-label="トップの案内"><a href="#games">ゲーム一覧</a><a href="#external-games">ほかの人のゲーム</a><a href="ranking/index.html">名前・記録の引継ぎ</a></nav>
 </header>
-
-<p>追加が新しい順 → 古い順</p>
+<main>
+<section class="hero" aria-labelledby="home-title">
+  <p class="eyebrow">TOMIYOKO GAME LAND</p>
+  <h1 id="home-title"><span class="headline-line">つくって、あそんで、</span>またつくる。</h1>
+  <div class="hero-bottom"><p class="sub">ようちゃん・こうちゃん・としくんの、小さなゲームランド。<br>気になるゲームを見つけて、さっそく遊んでみよう。</p><a class="hero-cta" href="#games">ゲームを見つける <span aria-hidden="true">↓</span></a></div>
+</section>
 <section class="popular" aria-labelledby="popular-title">
   <div class="popular-top"><h2 id="popular-title">🏆 いちばん遊ばれたゲーム</h2><button id="popular-refresh" type="button">回数を更新</button></div>
   <div id="popular-winner" class="popular-winner"></div>
@@ -94,10 +29,14 @@ footer{padding:20px;font-size:13px;opacity:.6}
   <small>集計を始めてからゲームをスタートした回数です。同じ人の再プレイも含みます。ページを開くだけでは増えません。過去の回数は含みません。</small>
   <noscript>遊ばれた回数を見るにはJavaScriptを有効にしてください。</noscript>
 </section>
+<section id="games" aria-labelledby="games-title">
+<div class="section-heading"><h2 id="games-title">ゲーム一覧</h2><p>追加が新しい順 → 古い順</p></div>
 <div id="grid">
 <!-- BEGIN GENERATED: cards -->
 <article class="card" data-game="starblade-3d">
-  <div class="emoji">⚔️</div>
+  <a class="preview-link" href="games/starblade-3d/index.html" tabindex="-1" aria-hidden="true"><img class="game-preview" src="assets/previews/starblade-3d.jpg" alt="" width="960" height="540" loading="lazy" decoding="async"></a>
+  <div class="game-copy">
+  <div class="emoji" aria-hidden="true">⚔️</div>
   <h2>星剣無双3D</h2>
   <p>3Dの戦場で大軍を突破！３章18話・12種類のチャレンジ。剣・魔法・必殺技で王国を取りもどそう（ようちゃん作）</p>
   <div class="game-links">
@@ -105,9 +44,12 @@ footer{padding:20px;font-size:13px;opacity:.6}
     <a class="game-manual" href="wiki/starblade-3d.html">📖 説明書</a>
     <a class="game-ranking" href="ranking/index.html?game=starblade-3d">🏆 ランキング</a>
   </div>
+  </div>
 </article>
 <article class="card" data-game="tap-circle">
-  <div class="emoji">🎯</div>
+  <a class="preview-link" href="games/tap-circle/index.html" tabindex="-1" aria-hidden="true"><img class="game-preview" src="assets/previews/tap-circle.jpg" alt="" width="960" height="540" loading="lazy" decoding="async"></a>
+  <div class="game-copy">
+  <div class="emoji" aria-hidden="true">🎯</div>
   <h2>丸をタップ！</h2>
   <p>出てくる丸をタップ！20秒で何点とれるかな？最高記録に挑戦しよう（ようちゃん作）</p>
   <div class="game-links">
@@ -115,9 +57,12 @@ footer{padding:20px;font-size:13px;opacity:.6}
     <a class="game-manual" href="wiki/tap-circle.html">📖 説明書</a>
     <a class="game-ranking" href="ranking/index.html?game=tap-circle">🏆 ランキング</a>
   </div>
+  </div>
 </article>
 <article class="card portal" data-game="kochan-3d-arcade">
-  <div class="emoji">🕹️</div>
+  <a class="preview-link" href="games/kochan-3d-arcade/lobby.html" tabindex="-1" aria-hidden="true"><img class="game-preview" src="assets/previews/kochan-3d-arcade.jpg" alt="" width="960" height="540" loading="lazy" decoding="async"></a>
+  <div class="game-copy">
+  <div class="emoji" aria-hidden="true">🕹️</div>
   <h2>こうちゃんの3Dゲームセンター</h2>
   <p>専用入口で全37種類から選ぼう！クレーン・立体スポーツ・レースなど。店内を歩いて探すこともできる（こうちゃん作）</p>
   <div class="game-links">
@@ -125,9 +70,12 @@ footer{padding:20px;font-size:13px;opacity:.6}
     <a class="game-manual" href="wiki/kochan-arcade.html">📖 説明書</a>
     <a class="game-ranking" href="ranking/index.html?game=kochan-3d-arcade">🏆 ランキング</a>
   </div>
+  </div>
 </article>
 <article class="card" data-game="chaos-ultra-x">
-  <div class="emoji">🌌</div>
+  <a class="preview-link" href="games/chaos-ultra-x/index.html" tabindex="-1" aria-hidden="true"><img class="game-preview" src="assets/previews/chaos-ultra-x.jpg" alt="" width="960" height="540" loading="lazy" decoding="async"></a>
+  <div class="game-copy">
+  <div class="emoji" aria-hidden="true">🌌</div>
   <h2>カオス世界大崩壊 ULTRA X INFINITE</h2>
   <p>20形態に進化！ブラックホール・トリプルボス・無限ドローン・巨大戦艦で生き残れ！（ようちゃん作）</p>
   <div class="game-links">
@@ -135,9 +83,12 @@ footer{padding:20px;font-size:13px;opacity:.6}
     <a class="game-manual" href="wiki/chaos-ultra-x.html">📖 説明書</a>
     <a class="game-ranking" href="ranking/index.html?game=chaos-ultra-x">🏆 ランキング</a>
   </div>
+  </div>
 </article>
 <article class="card" data-game="snake-battle-online">
-  <div class="emoji">🌐</div>
+  <a class="preview-link" href="games/snake-battle-online/index.html" tabindex="-1" aria-hidden="true"><img class="game-preview" src="assets/previews/snake-battle-online.jpg" alt="" width="960" height="540" loading="lazy" decoding="async"></a>
+  <div class="game-copy">
+  <div class="emoji" aria-hidden="true">🌐</div>
   <h2>スネークバトルオンライン</h2>
   <p>合言葉で友だちとオンライン対戦！CPUもまざって10匹でバトル。アイテムで逆転をねらえ（こうちゃん&amp;としくん作）</p>
   <div class="game-links">
@@ -145,9 +96,12 @@ footer{padding:20px;font-size:13px;opacity:.6}
     <a class="game-manual" href="wiki/snake-online.html">📖 説明書</a>
     <a class="game-ranking" href="ranking/index.html?game=snake-battle-online">🏆 ランキング</a>
   </div>
+  </div>
 </article>
 <article class="card" data-game="online-demo">
-  <div class="emoji">🧪</div>
+  <a class="preview-link" href="games/online-demo/index.html" tabindex="-1" aria-hidden="true"><img class="game-preview" src="assets/previews/online-demo.jpg" alt="" width="960" height="540" loading="lazy" decoding="async"></a>
+  <div class="game-copy">
+  <div class="emoji" aria-hidden="true">🧪</div>
   <h2>オンラインちびデモ</h2>
   <p>接続テスト用の機能です。同じ合言葉で別の端末と四角を動かして通信を確認（4人まで）（としくん作）</p>
   <div class="game-links">
@@ -155,9 +109,12 @@ footer{padding:20px;font-size:13px;opacity:.6}
     <a class="game-manual" href="wiki/online-demo.html">📖 説明書</a>
 
   </div>
+  </div>
 </article>
 <article class="card" data-game="snake-battle">
-  <div class="emoji">🐲</div>
+  <a class="preview-link" href="games/snake-battle/index.html" tabindex="-1" aria-hidden="true"><img class="game-preview" src="assets/previews/snake-battle.jpg" alt="" width="960" height="540" loading="lazy" decoding="async"></a>
+  <div class="game-copy">
+  <div class="emoji" aria-hidden="true">🐲</div>
   <h2>スネークバトル</h2>
   <p>最大4人＆CPUと対戦するスネーク！顔やステージも自分で描ける本格バトル（こうちゃん作）</p>
   <div class="game-links">
@@ -165,9 +122,12 @@ footer{padding:20px;font-size:13px;opacity:.6}
     <a class="game-manual" href="wiki/snake-battle.html">📖 説明書</a>
     <a class="game-ranking" href="ranking/index.html?game=snake-battle">🏆 ランキング</a>
   </div>
+  </div>
 </article>
 <article class="card" data-game="planet-smash">
-  <div class="emoji">🌌</div>
+  <a class="preview-link" href="games/planet-smash/index.html" tabindex="-1" aria-hidden="true"><img class="game-preview" src="assets/previews/planet-smash.jpg" alt="" width="960" height="540" loading="lazy" decoding="async"></a>
+  <div class="game-copy">
+  <div class="emoji" aria-hidden="true">🌌</div>
   <h2>惑星ぶっこわし3D</h2>
   <p>惑星をタッチしてこわそう！お金をためて強い攻撃を解放。地球から宇宙皇帝まで18ステージ（ようちゃん作）</p>
   <div class="game-links">
@@ -175,9 +135,12 @@ footer{padding:20px;font-size:13px;opacity:.6}
     <a class="game-manual" href="wiki/planet.html">📖 説明書</a>
     <a class="game-ranking" href="ranking/index.html?game=planet-smash">🏆 ランキング</a>
   </div>
+  </div>
 </article>
 <article class="card" data-game="cooking">
-  <div class="emoji">🍳</div>
+  <a class="preview-link" href="games/cooking/index.html" tabindex="-1" aria-hidden="true"><img class="game-preview" src="assets/previews/cooking.jpg" alt="" width="960" height="540" loading="lazy" decoding="async"></a>
+  <div class="game-copy">
+  <div class="emoji" aria-hidden="true">🍳</div>
   <h2>料理ゲーム</h2>
   <p>ミッションの料理を作ろう！食材を切ったり焼いたり。ショップ・図鑑・実績つき（こうちゃん作）</p>
   <div class="game-links">
@@ -185,9 +148,12 @@ footer{padding:20px;font-size:13px;opacity:.6}
     <a class="game-manual" href="wiki/cooking.html">📖 説明書</a>
     <a class="game-ranking" href="ranking/index.html?game=cooking">🏆 ランキング</a>
   </div>
+  </div>
 </article>
 <article class="card" data-game="youchan-battle">
-  <div class="emoji">⚔️</div>
+  <a class="preview-link" href="games/youchan-battle/index.html" tabindex="-1" aria-hidden="true"><img class="game-preview" src="assets/previews/youchan-battle.jpg" alt="" width="960" height="540" loading="lazy" decoding="async"></a>
+  <div class="game-copy">
+  <div class="emoji" aria-hidden="true">⚔️</div>
   <h2>ようちゃんバトル</h2>
   <p>ストーリー・無限・防衛モードのRPGバトル！武器を強くして魔王をたおせ（ようちゃん作）</p>
   <div class="game-links">
@@ -195,9 +161,12 @@ footer{padding:20px;font-size:13px;opacity:.6}
     <a class="game-manual" href="wiki/battle.html">📖 説明書</a>
     <a class="game-ranking" href="ranking/index.html?game=youchan-battle">🏆 ランキング</a>
   </div>
+  </div>
 </article>
 <article class="card" data-game="snake">
-  <div class="emoji">🐍</div>
+  <a class="preview-link" href="games/snake/index.html" tabindex="-1" aria-hidden="true"><img class="game-preview" src="assets/previews/snake.jpg" alt="" width="960" height="540" loading="lazy" decoding="async"></a>
+  <div class="game-copy">
+  <div class="emoji" aria-hidden="true">🐍</div>
   <h2>へびゲーム</h2>
   <p>りんごを食べてへびをのばそう！かべと自分に気をつけて（としくん作）</p>
   <div class="game-links">
@@ -205,9 +174,12 @@ footer{padding:20px;font-size:13px;opacity:.6}
     <a class="game-manual" href="wiki/snake.html">📖 説明書</a>
     <a class="game-ranking" href="ranking/index.html?game=snake">🏆 ランキング</a>
   </div>
+  </div>
 </article>
 <article class="card" data-game="base-defense">
-  <div class="emoji">☠️</div>
+  <a class="preview-link" href="games/base-defense/index.html" tabindex="-1" aria-hidden="true"><img class="game-preview" src="assets/previews/base-defense.jpg" alt="" width="960" height="540" loading="lazy" decoding="async"></a>
+  <div class="game-copy">
+  <div class="emoji" aria-hidden="true">☠️</div>
   <h2>地獄基地防衛</h2>
   <p>基地をつくって、せめてくるてきからコアをまもれ！（こうちゃん作）</p>
   <div class="game-links">
@@ -215,12 +187,14 @@ footer{padding:20px;font-size:13px;opacity:.6}
     <a class="game-manual" href="wiki/defense.html">📖 説明書</a>
     <a class="game-ranking" href="ranking/index.html?game=base-defense">🏆 ランキング</a>
   </div>
+  </div>
 </article>
 <!-- END GENERATED: cards -->
 </div>
+</section>
 
 <section id="external-games" class="external-games" aria-labelledby="external-title">
-  <h2 id="external-title">🌏 ほかの人が作ったゲーム</h2>
+  <h2 id="external-title">ほかの人が作ったゲーム</h2>
   <p>リンクを押すと、別のサイトが新しいタブで開くよ。</p>
   <div class="external-grid">
     <article class="card">
@@ -238,7 +212,9 @@ footer{padding:20px;font-size:13px;opacity:.6}
   </div>
 </section>
 
-<footer>つくった人：ようちゃんこうちゃんとしくん 🛠️</footer>
+</main>
+<footer><span>とみよこゲームランド</span><span>つくった人：ようちゃん・こうちゃん・としくん</span><a href="#home-title">上にもどる ↑</a></footer>
+</div>
 
 
 <script type="module" src="shared/popular-games.mjs"></script>

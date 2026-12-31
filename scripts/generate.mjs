@@ -28,13 +28,16 @@ function update(file, name, content) {
 }
 
 update('index.html', 'cards', games.map(g => `<article class="card${g.entry ? ' portal' : ''}" data-game="${escape(g.id)}">
-  <div class="emoji">${escape(g.emoji)}</div>
+  <a class="preview-link" href="games/${escape(g.id)}/${escape(g.entry || 'index.html')}" tabindex="-1" aria-hidden="true"><img class="game-preview" src="assets/previews/${escape(g.id)}.jpg" alt="" width="960" height="540" loading="lazy" decoding="async"></a>
+  <div class="game-copy">
+  <div class="emoji" aria-hidden="true">${escape(g.emoji)}</div>
   <h2>${escape(g.title)}</h2>
   <p>${escape(g.description + (g.author ? `（${g.author}作）` : ''))}</p>
   <div class="game-links">
     <a class="badge play-link" href="games/${escape(g.id)}/${escape(g.entry || 'index.html')}">${g.id === 'online-demo' ? '接続テスト ▶' : g.entry ? 'ゲームをえらぶ ▶' : 'あそぶ ▶'}</a>
     ${g.manual ? `<a class="game-manual" href="wiki/${escape(g.manual)}.html">📖 説明書</a>` : ''}
     ${RANKINGS[g.id] ? `<a class="game-ranking" href="ranking/index.html?game=${escape(g.id)}">🏆 ランキング</a>` : ''}
+  </div>
   </div>
 </article>`).join('\n').replace(/[ \t]+\n/g, '\n'));
 
